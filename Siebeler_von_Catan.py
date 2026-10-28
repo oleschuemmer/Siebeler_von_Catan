@@ -1,3 +1,8 @@
-from Spieler import Spieler
+from Spiel import felder
+import miniworlds
 
-spieler = Spieler("Ole")
+welt = miniworlds.HexWorld(7, 7, tile_size=50)
+welt.background.grid = True
+
+
+welt.run()

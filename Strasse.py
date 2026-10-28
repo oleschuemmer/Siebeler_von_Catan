@@ -1,4 +1,4 @@
 class Strasse:
-    def __init__(self, position: tuple, besitzer = None):
+    def __init__(self, position: tuple):
         self.position = position
-        self.besitzer = besitzer
+        self.besitzer = None

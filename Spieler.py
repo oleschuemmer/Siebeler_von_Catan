@@ -1,4 +1,4 @@
-from Ressource import Resource
+from Ressource import Ressource
 
 
 class Spieler:
@@ -10,12 +10,12 @@ class Spieler:
         self.gebaeude = []
         self.strassen = []
 
-    def add_resource(self, resource: Resource):
-        self.resourcen.append(resource)
+    def add_resource(self, ressource: Ressource):
+        self.resourcen.append(ressource)
 
-    def remove_resource(self, resource: Resource):
-        if resource in self.resourcen:
-            self.resourcen.remove(resource)
+    def remove_resource(self, ressource: Ressource):
+        if ressource in self.ressourcen:
+            self.ressourcen.remove(ressource)
 
     def baue_strasse(self, strasse):
         self.strassen.append(strasse)
