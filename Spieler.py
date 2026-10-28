@@ -1,6 +1,7 @@
 from Ressource import Ressource
 from Strasse import Strasse
 import miniworlds
+from Gebaeude import Siedlung, Stadt
 
 class Spieler:
     def __init__(self, name: str):
@@ -29,10 +30,17 @@ class Spieler:
                  self.strassen.append(strasse)
         
 
-    def baue_siedlung(self, siedlung):
-        self.gebaeude.append(siedlung)
-        siedlung.besitzer = self
+    def baue_siedlung(self, welt):
+        @welt.register
+        def on_mouse_left(a, mouse_position):
+            ecke = welt.get_corner_from_pixel(mouse_position)
+            siedlung = Siedlung(ecke, self)
+            self.gebaeude.append(siedlung)
 
-    def baue_stadt(self, stadt):
-        self.gebaeude.append(stadt)
-        stadt.besitzer = self
+
+    def baue_stadt(self, welt):
+            @welt.register
+            def on_mouse_left(a, mouse_position):
+                 ecke = welt.get_corner_from_pixel(mouse_position)
+                 stadt = Stadt(ecke, self)
+                 self.gebaeude.append(stadt)
