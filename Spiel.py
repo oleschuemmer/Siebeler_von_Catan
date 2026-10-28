@@ -1,4 +1,4 @@
-from Feld import Feld
+from Spielfeld import Spielfeld
 
 felder = []
 plan = [
@@ -9,7 +9,11 @@ plan = [
     (2, 5), (3, 5), (4, 5)
     ]
 for position in plan:
-    felder.append(Feld(position))
+    felder.append(Spielfeld(position))
+
+
+
+
     platzierte_gebaeude = [] # Alle Gebäude,die auf demSpielfeld platziert wurden
 
     def __init__(self, spieler):

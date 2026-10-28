@@ -3,16 +3,9 @@ import Ressource
 class Gebaeude:
     # TODO: Definiere das Atrtrivut Felder als Array von maximal drei angrenzenden Feldern, wuf die das Gebäude gebaut sein kann
 
-    def __init__(self, besitzer = None):
+    def __init__(self, besitzer):
         self.besitzer = besitzer
         self.felder = []
-
-    def generiere_ertrag(self, feld, wiederholt=False):
-        if self.felder.has(feld):
-            self.besitzer.nimm_ressource (Ressource(rohstoff_art, wiederholt))
-
-    def baue(self, angrenzede_felder):
-        self.felder = angrenzede_felder
 
 class Siedlung(Gebaeude):
     def __init__(self, besitzer = None):
