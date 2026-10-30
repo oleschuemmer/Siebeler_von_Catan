@@ -21,7 +21,7 @@ class Spielfeld(miniworlds.Actor):
             self.add_costume("Bilder/Feld_Weizen.png")
         elif self.rohstoff_art == Rohstoff.Wueste:
             self.add_costume("Bilder/Feld_Wueste.png")
-        self.size = (1.15, 1.15)
+
 
 
 

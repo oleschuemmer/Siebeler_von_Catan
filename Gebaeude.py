@@ -11,8 +11,9 @@ class Gebaeude(miniworlds.Actor):
     def on_setup(self):
         self.size = (0.5, 0.4)
 
-    def generierter_betrag(self):
-        pass
+    def generierter_betrag(self, welt):
+        pass # muss noch
+        nachbarn = welt.get_tiles_in_ring(self.position, 1)
         
 
 class Siedlung(Gebaeude):
