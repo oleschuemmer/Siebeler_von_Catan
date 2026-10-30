@@ -29,7 +29,7 @@ for position, rohstoff_art, nummer in plan:
 
 
 
-    def get_gebaeude(self, spielfeld):
+    def get_gebaeude(self, spielfeld): # hä?
         pass
         for gebaeude in self.platzierte_gebaeude:
             gebaeude.generiere_ertrag(spielfeld)

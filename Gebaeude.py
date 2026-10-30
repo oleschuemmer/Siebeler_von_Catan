@@ -9,7 +9,7 @@ class Gebaeude(miniworlds.Actor):
         self.felder = []
 
     def on_setup(self):
-        self.color = (0, 100, 255)
+        self.size = (0.5, 0.4)
 
     def generierter_betrag(self):
         pass
