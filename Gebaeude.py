@@ -10,6 +10,9 @@ class Gebaeude(miniworlds.Actor):
 
     def on_setup(self):
         self.color = (0, 100, 255)
+
+    def generierter_betrag(self):
+        pass
         
 
 class Siedlung(Gebaeude):
@@ -22,7 +25,6 @@ class Stadt(Gebaeude):
     def __init__(self, position, besitzer):
         super().__init__(position, besitzer)
         self.metropole = False
-        self.sabotiert = False
 
 
     def siegpunkte(self):
@@ -31,8 +33,4 @@ class Stadt(Gebaeude):
         else:
             return 2
 
-    def generiere_ertrag(self, feld):
-        super().generiere_ertrag(feld)
-        if not self.sabotiert:  # Städte sind prouktiver und lassen einfach nochmal erwirtschaften
-            super().generiere_ertrag(feld, true)
 

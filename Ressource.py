@@ -1,10 +1,8 @@
 from enum import Enum
 
-class Ressource:
-
-    class Rohstoff(Enum):
-        HOLZ = "holz"
-        LEHM = "lehm"
-        ERZ  = "erz"
-        WOLLE = "wolle"
-        WEIZEN = "weizen"
+class Rohstoff(Enum):
+        Holz = "holz"
+        Lehm = "lehm"
+        Erz = "erz"
+        Wolle = "wolle"
+        Weizen = "weizen"
