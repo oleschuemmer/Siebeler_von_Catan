@@ -1,8 +1,11 @@
 import miniworlds
 
-class Strasse(miniworlds.Rectangle):
+class Strasse(miniworlds.Actor):
     def __init__(self, kante, besitzer):
-        super().__init__(kante.position, 0.2, 0.2)
+        super().__init__(kante.position)
         self.besitzer = besitzer
+        self.kante = kante
+        
     def on_setup(self):
-        self.color = (139, 69, 19)
+        self.add_costume("Bilder/Strasse.png")
+        self.size = (0.5, 0.5)

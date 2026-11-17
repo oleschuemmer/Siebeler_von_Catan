@@ -2,30 +2,42 @@ import Ressource
 import miniworlds
 
 class Gebaeude(miniworlds.Actor):
-    # TODO: Definiere das Atrtrivut Felder als Array von maximal drei angrenzenden Feldern, wuf die das Gebäude gebaut sein kann
-    def __init__(self, position, besitzer):
+    def __init__(self, position, besitzer, welt):
         super().__init__(position.position)
+        self.position_xy = position.position[0:2]
         self.besitzer = besitzer
+        self.nachbarn = welt.get_tiles_in_radius(self.position_xy, 1)
         self.felder = []
 
     def on_setup(self):
         self.size = (0.5, 0.4)
 
+    def nachbarn_anzeigen(self):
+        print("Nachbarn:", [felder.position for felder in self.nachbarn])
+
     def generierter_betrag(self, welt):
-        pass # muss noch
-        nachbarn = welt.get_tiles_in_ring(self.position, 1)
+        pass
+        nachbarn = welt.get_tiles_in_ring(self.position_xy, 0)
+        print(nachbarn)
         
 
 class Siedlung(Gebaeude):
+    def on_setup(self):
+        super().on_setup()
+        self.add_costume("Bilder/Siedlung.jpg")
 
     def siegpunkte(self):
         return 1
 
 
 class Stadt(Gebaeude):
-    def __init__(self, position, besitzer):
-        super().__init__(position, besitzer)
+    def __init__(self, position, besitzer, welt):
+        super().__init__(position, besitzer, welt)
         self.metropole = False
+
+    def on_setup(self):
+        super().on_setup()
+        self.add_costume("Bilder/Stadt.png")
 
 
     def siegpunkte(self):

@@ -29,8 +29,11 @@ class Spieler:
                     if Rohstoff.Holz in self.ressourcen:
                         kante = welt.get_edge_from_pixel(mouse_position)
                         strasse = Strasse(kante, self)
-                        self.strassen.append(strasse)
-                        self.remove_ressource(Rohstoff.Holz, 1)
+                        if strasse.kante in (alle_strassen.kante for alle_strassen in self.strassen):
+                            print("Es gibt bereits eine Straße an dieser Kante.")
+                        else:
+                             self.strassen.append(strasse)
+                             self.remove_ressource(Rohstoff.Holz, 1)
                     else:
                         self.darf_bauen = False
                         print("Nicht genügend Ressourcen, um eine Straße zu bauen.")
@@ -42,9 +45,13 @@ class Spieler:
                 if self.darf_bauen:
                     if Rohstoff.Holz in self.ressourcen:
                         ecke = welt.get_corner_from_pixel(mouse_position)
-                        siedlung = Siedlung(ecke, self)
-                        self.gebaeude.append(siedlung)
-                        self.remove_ressource(Rohstoff.Holz, 1)
+                        siedlung = Siedlung(ecke, self, welt)
+                        if siedlung.position in (alle_siedlungen.position for alle_siedlungen in self.gebaeude):
+                            print("Es gibt bereits ein Gebäude an dieser Ecke.")
+                        else:
+                            self.gebaeude.append(siedlung)
+                            siedlung.nachbarn_anzeigen()
+                            self.remove_ressource(Rohstoff.Holz, 1)
                     else:
                         self.darf_bauen = False
                         print("Nicht genügend Ressourcen, um eine Siedlung zu bauen.")
@@ -57,9 +64,12 @@ class Spieler:
                 if self.darf_bauen:
                     if Rohstoff.Holz in self.ressourcen:
                         ecke = welt.get_corner_from_pixel(mouse_position)
-                        stadt = Stadt(ecke, self)
-                        self.gebaeude.append(stadt)
-                        self.remove_ressource(Rohstoff.Holz, 1)
+                        stadt = Stadt(ecke, self, welt)
+                        if stadt.position in (alle_staedte.position for alle_staedte in self.gebaeude):
+                            print("Es gibt bereits ein Gebäude an dieser Ecke.")
+                        else:
+                            self.gebaeude.append(stadt)
+                            self.remove_ressource(Rohstoff.Holz, 1)
                     else:
                         self.darf_bauen = False
                         print("Nicht genügend Ressourcen, um eine Stadt zu bauen.")

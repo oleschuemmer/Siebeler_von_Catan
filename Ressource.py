@@ -6,3 +6,4 @@ class Rohstoff(Enum):
         Erz = "erz"
         Wolle = "wolle"
         Weizen = "weizen"
+        Wueste = "wueste"
