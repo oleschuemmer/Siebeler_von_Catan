@@ -6,7 +6,7 @@ class Gebaeude(miniworlds.Actor):
         super().__init__(position.position)
         self.position_xy = position.position[0:2]
         self.besitzer = besitzer
-        self.nachbarn = welt.get_tiles_in_radius(self.position_xy, 1)
+        self.nachbarn = welt.get_neighbour_tiles(self.position_xy, 1)
         self.felder = []
 
     def on_setup(self):
