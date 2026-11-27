@@ -4,9 +4,9 @@ import miniworlds
 class Gebaeude(miniworlds.Actor):
     def __init__(self, position, besitzer, welt):
         super().__init__(position.position)
-        self.position_xy = position.position[0:2]
+        #self.position_xy = position.position[0:2]
         self.besitzer = besitzer
-        self.nachbarn = welt.get_neighbour_tiles(self.position_xy, 1)
+        self.nachbarn = position.get_neighbour_tiles() #auch die Funktion position.get_neighbour_edges und..._corners
         self.felder = []
 
     def on_setup(self):
@@ -45,5 +45,4 @@ class Stadt(Gebaeude):
             return 4
         else:
             return 2
-
 
