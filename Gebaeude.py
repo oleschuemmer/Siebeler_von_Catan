@@ -4,16 +4,20 @@ import miniworlds
 class Gebaeude(miniworlds.Actor):
     def __init__(self, position, besitzer, welt):
         super().__init__(position.position)
-        #self.position_xy = position.position[0:2]
         self.besitzer = besitzer
-        self.nachbarn = position.get_neighbour_tiles() #auch die Funktion position.get_neighbour_edges und..._corners
+        self.nachbar_felder = position.get_neighbour_tiles().position
+        self.nachbar_kanten = position.get_neighbour_edges().position
+        self.nachbar_ecken = position.get_neighbour_corners().position
         self.felder = []
 
     def on_setup(self):
         self.size = (0.5, 0.4)
 
     def nachbarn_anzeigen(self):
-        print("Nachbarn:", [felder.position for felder in self.nachbarn])
+        pass #zeigt die Nachbarn der Siedlung an, als position
+        #print("Nachbarn:", [felder.position for felder in self.nachbar_felder])
+        #print("Nachbar Kanten:", [kanten.position for kanten in self.nachbar_kanten])
+        #print("Nachbar Ecken:", [ecken.position for ecken in self.nachbar_ecken])
 
     def generierter_betrag(self, welt):
         pass

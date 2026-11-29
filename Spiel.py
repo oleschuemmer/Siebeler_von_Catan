@@ -1,6 +1,7 @@
 from Spielfeld import Spielfeld
 from Ressource import Rohstoff
 
+
 felder = []
 plan = [
     ((2, 1), Rohstoff.Holz, 1),
@@ -26,6 +27,12 @@ plan = [
 
 for position, rohstoff_art, nummer in plan:
     felder.append(Spielfeld(position, rohstoff_art, nummer))
+
+class Kosten:
+    siedlung = [Rohstoff.Holz, Rohstoff.Lehm, Rohstoff.Wolle, Rohstoff.Weizen]
+    strasse = [Rohstoff.Holz, Rohstoff.Lehm]
+    stadt = [Rohstoff.Erz, Rohstoff.Erz, Rohstoff.Weizen, Rohstoff.Weizen, Rohstoff.Weizen]
+
 
 
 

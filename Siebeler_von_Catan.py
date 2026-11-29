@@ -11,7 +11,11 @@ import Spieler
 
 spieler1 = Spieler.Spieler(input("Name Spieler 1: "))
 
-spieler1.add_ressource(Rohstoff.Holz, 20)
+spieler1.add_ressource(Rohstoff.Holz, 10)
+spieler1.add_ressource(Rohstoff.Lehm, 10)
+spieler1.add_ressource(Rohstoff.Wolle, 10)
+spieler1.add_ressource(Rohstoff.Weizen, 6)
+spieler1.add_ressource(Rohstoff.Erz, 4)
 
 #spieler1.baue_strasse(welt)
 spieler1.baue_siedlung(welt)
