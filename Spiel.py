@@ -1,5 +1,7 @@
 from Spielfeld import Spielfeld
 from Ressource import Rohstoff
+import miniworlds
+
 
 
 felder = []
@@ -34,17 +36,4 @@ class Kosten:
     stadt = [Rohstoff.Erz, Rohstoff.Erz, Rohstoff.Weizen, Rohstoff.Weizen, Rohstoff.Weizen]
 
 
-
-
-    def get_gebaeude(self, spielfeld): # hä?
-        pass
-        for gebaeude in self.platzierte_gebaeude:
-            gebaeude.generiere_ertrag(spielfeld)
-
-
-    def generiere_ertrag(self, wuerfel_zahl):
-        pass
-        for zeile in felder:
-            for feld in zeile:
-                feld.generiere_ertrag(wuerfel_zahl)
-
+alle_spieler = []
