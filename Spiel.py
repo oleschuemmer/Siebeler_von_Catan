@@ -37,3 +37,36 @@ class Kosten:
 
 
 alle_spieler = []
+
+darf_bauen_strasse = False
+darf_bauen_stadt = False
+darf_bauen_siedlung = False
+
+spieler_am_zug = None
+
+
+
+buttons = []
+
+naechste_runde_button = miniworlds.Button("Nächste Runde")
+naechste_runde_button.add_costume("Bilder/button_nächste_runde.png")
+buttons.append(naechste_runde_button)
+baue_siedlung_button = miniworlds.Button("Baue eine Siedlung")
+baue_siedlung_button.add_costume("Bilder/Siedlung.jpg")
+buttons.append(baue_siedlung_button)
+baue_strasse_button = miniworlds.Button("Baue eine Strasse")
+buttons.append(baue_strasse_button)
+baue_strasse_button.add_costume("Bilder/Strasse.png")
+baue_stadt_button = miniworlds.Button("Baue eine Stadt")
+buttons.append(baue_stadt_button)
+baue_stadt_button.add_costume("Bilder/Stadt.png")
+
+def toolbar_buttons(welt):
+    toolbar_buttons = miniworlds.Toolbar()
+    toolbar_buttons.add(naechste_runde_button)
+    toolbar_buttons.add(baue_siedlung_button)
+    toolbar_buttons.add(baue_strasse_button)
+    toolbar_buttons.add(baue_stadt_button)
+    welt.camera.add_right(toolbar_buttons)
+
+spieler_besitz = []

@@ -2,7 +2,7 @@ import Ressource
 import miniworlds
 
 class Gebaeude(miniworlds.Actor):
-    def __init__(self, position, besitzer, welt):
+    def __init__(self, position, besitzer):
         super().__init__(position.position)
         self.besitzer = besitzer
         self.felder = []
