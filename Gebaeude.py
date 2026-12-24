@@ -20,20 +20,20 @@ class Gebaeude(miniworlds.Actor):
 class Siedlung(Gebaeude):
     def on_setup(self):
         super().on_setup()
-        self.add_costume("Bilder/Siedlung.jpg")
+        self.add_costume(f"Bilder/siedlung_{self.besitzer.farbe}.png")
 
     def siegpunkte(self):
         return 1
 
 
 class Stadt(Gebaeude):
-    def __init__(self, position, besitzer, welt):
-        super().__init__(position, besitzer, welt)
+    def __init__(self, position, besitzer):
+        super().__init__(position, besitzer)
         self.metropole = False
 
     def on_setup(self):
         super().on_setup()
-        self.add_costume("Bilder/Stadt.png")
+        self.add_costume(f"Bilder/stadt_{self.besitzer.farbe}.png")
 
 
     def siegpunkte(self):

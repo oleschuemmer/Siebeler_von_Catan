@@ -20,12 +20,17 @@ def namen_abfrage(spieler_anzahl, welt):
         global spieler_am_zug
         spieler = Spieler.Spieler(name)
         alle_spieler.append(spieler)
+        spieler.name_label = toolbar_erstellen(welt)
         if i < spieler_anzahl:
             namen_abfrage_dialogbox(spieler_anzahl, welt)
         else: 
-            toolbar_erstellen()
             anfangsressourcen()
-            set_spieler_am_zug(spieler)
+            set_spieler_am_zug(alle_spieler[0])
+            from Spiel import baue_siedlung_button_blinken
+            welt.dialog.msgbox("Klicke auf den Haus-Button, um deine erste Siedlung frei zu platzieren!\n"
+                               "Danach kannst du Gebäude NUR an angrenzende Straßen bauen.",
+                                "Erste Runde")
+            baue_siedlung_button_blinken(True)
 
     def namen_abfrage_dialogbox(spieler_anzahl, welt):
         global i
@@ -70,21 +75,17 @@ def begruessung(welt):
         )
 
 
-spieler_namen_boxen = []
-def toolbar_erstellen():
-    positionen = [(2, 0), (3, 0), (4, 0), (5, 0)]
-    farben = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 0)]
-    miniworlds.Text((1,0), "Spieler:")
-    for i in range(len(alle_spieler)):
-        spieler_name_box = miniworlds.Rectangle(positionen[i], 1, 0.5)
-        spieler_name_box.add_costume("Bilder/namensschild.png")
-        spieler_name_box.border = 0
-        spieler_name_box.border_color = (255, 0, 0)
-        spieler_namen_boxen.append(spieler_name_box)
-        spieler_name = miniworlds.Text(positionen[i], alle_spieler[i].name)
-        spieler_name.font_size = 5
-        spieler_name.color = (0, 0, 0)
-        
+def toolbar_erstellen(welt):
+    from Spiel import toolbar_hinzufügen
+    farben = ["rot", "gruen", "blau", "orange"]
+    i = len(alle_spieler) - 1
+    spieler_name_label = miniworlds.Label(alle_spieler[i].name)
+    spieler_name_label.add_costume(f"Bilder/namensschild_{i}.png")
+    alle_spieler[i].farbe = farben[i]
+    spieler_name_label.border_color = (255, 255, 255)
+    spieler_name_label.costume.border = 0
+    toolbar_hinzufügen(spieler_name_label)
+    return spieler_name_label      
 
         
 def naechste_runde():
@@ -92,9 +93,11 @@ def naechste_runde():
         return
     for i in range (len(alle_spieler) - 1):
         if get_spieler_am_zug() == alle_spieler[i]:
+            get_spieler_am_zug().name_label.costume.border = 0
             set_spieler_am_zug(alle_spieler[i+1])
             return
     if get_spieler_am_zug() == alle_spieler[len(alle_spieler) - 1]:
+        get_spieler_am_zug().name_label.costume.border = 0
         set_spieler_am_zug(alle_spieler[0])
 
     
@@ -119,6 +122,7 @@ def set_spieler_am_zug(spieler):
     global spieler_am_zug
     if spieler != None:
         spieler_am_zug = spieler
+        spieler.name_label.costume.border = 2
 
 def get_darf_bauen_strasse():
     global darf_bauen_strasse
@@ -155,15 +159,17 @@ def set_darf_bauen_siedlung(false_oder_true):
 def button_register(welt):
     @welt.register
     def on_message(self, message):
-        if message == "Nächste Runde":
+        if message == " ":
             naechste_runde()
-        if message == "Baue eine Siedlung":
+        if message == "  ":
             get_spieler_am_zug().baue_siedlung()
-        if message == "Baue eine Strasse":
+            from Spiel import baue_siedlung_button_blinkt, baue_siedlung_button_blinken
+            if baue_siedlung_button_blinkt():
+                baue_siedlung_button_blinken(False)
+        if message == "   ":
             get_spieler_am_zug().baue_strasse()
-        if message == "Baue eine Stadt":
+        if message == "    ":
             get_spieler_am_zug().baue_stadt()
-
 
     
 

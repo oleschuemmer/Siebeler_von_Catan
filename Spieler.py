@@ -21,6 +21,8 @@ class Spieler:
         self.gebaeude = []
         self.strassen = []
         self.erste_runde = True
+        self.name_label = None
+        self.farbe = None
 
     def add_ressource(self, ressource: Rohstoff, anzahl: int):
         for _ in range(anzahl):
@@ -82,6 +84,7 @@ def baue_siedlung_register(welt):
                                 set_darf_bauen_siedlung(False)
                         else:
                             print("Es gibt keine Straße, die zu dieser Ecke führt. Du kannst hier keine Siedlung bauen.")
+                            set_darf_bauen_siedlung(False)
                     else:
                         set_darf_bauen_siedlung(False)
                         print("Nicht genügend Ressourcen, um eine Siedlung zu bauen.")
@@ -104,6 +107,7 @@ def baue_stadt_register(welt):
                                 set_darf_bauen_stadt(False)
                         else:
                             print("Es gibt keine Straße, die zu dieser Ecke führt. Du kannst hier keine Stadt bauen.")
+                            set_darf_bauen_stadt(False)
                     else:
                         set_darf_bauen_stadt(False)
                         print("Nicht genügend Ressourcen, um eine Stadt zu bauen.")
@@ -127,6 +131,7 @@ def baue_strasse_register(welt):
                                 set_darf_bauen_strasse(False)
                         else:
                             print("Es gibt keine Siedlung oder Stadt, die zu dieser Kante führt. Du kannst hier keine Straße bauen.")
+                            set_darf_bauen_strasse(False)
                     else:
                         set_darf_bauen_strasse(False)
                         print("Nicht genügend Ressourcen, um eine Straße zu bauen.")
