@@ -1,5 +1,5 @@
 import miniworlds
-from Spiel import alle_spieler, buttons, spieler_am_zug, darf_bauen_strasse, darf_bauen_siedlung, darf_bauen_stadt
+from Spiel import alle_spieler, buttons, spieler_am_zug, darf_bauen_strasse, darf_bauen_siedlung, darf_bauen_stadt, wuerfel_ergebnis
 from Ressource import Rohstoff
 from Gebaeude import Siedlung
 
@@ -84,6 +84,7 @@ def toolbar_erstellen(welt):
     alle_spieler[i].farbe = farben[i]
     spieler_name_label.border_color = (255, 255, 255)
     spieler_name_label.costume.border = 0
+    spieler_name_label.padding_top = 5
     toolbar_hinzufügen(spieler_name_label)
     return spieler_name_label      
 
@@ -154,6 +155,15 @@ def set_darf_bauen_siedlung(false_oder_true):
     if false_oder_true != None:
         darf_bauen_siedlung = false_oder_true
 
+def set_wuerfel_ergebnis(ergebnis):
+    global wuerfel_ergebnis 
+    if ergebnis != None:
+        wuerfel_ergebnis = ergebnis
+
+def get_wuerfel_ergebnis():
+    global wuerfel_ergebnis
+    if wuerfel_ergebnis != None:
+        return wuerfel_ergebnis
 
 
 def button_register(welt):
@@ -170,14 +180,11 @@ def button_register(welt):
             get_spieler_am_zug().baue_strasse()
         if message == "    ":
             get_spieler_am_zug().baue_stadt()
+        if message == "     ":
+            from Spiel import wuerfelwurf
+            wuerfelwurf()
 
-    
 
-
-
-def würfelwurf():
-    import random
-    return random.randint(1, 6) + random.randint(1, 6)
 
 
 

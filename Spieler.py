@@ -77,17 +77,17 @@ def baue_siedlung_register(welt):
                             if erste_runde:
                                 spieler_am_zug.set_erste_runde_vorbei()
                             if siedlung.position in (alle_siedlungen.position for alle_siedlungen in spieler_am_zug.gebaeude):
-                                print("Es gibt bereits ein Gebäude an dieser Ecke.")
+                                welt.dialog.msgbox("Es gibt bereits ein Gebäude an dieser Ecke.")
                             else:
                                 spieler_am_zug.gebaeude.append(siedlung)
                                 spieler_am_zug.remove_ressource(Kosten.siedlung)
                                 set_darf_bauen_siedlung(False)
                         else:
-                            print("Es gibt keine Straße, die zu dieser Ecke führt. Du kannst hier keine Siedlung bauen.")
+                            welt.dialog.msgbox("Es gibt keine Straße, die zu dieser Ecke führt. Du kannst hier keine Siedlung bauen.")
                             set_darf_bauen_siedlung(False)
                     else:
                         set_darf_bauen_siedlung(False)
-                        print("Nicht genügend Ressourcen, um eine Siedlung zu bauen.")
+                        welt.dialog.msgox("Nicht genügend Ressourcen, um eine Siedlung zu bauen.")
 
 def baue_stadt_register(welt):
             @welt.register
@@ -100,17 +100,17 @@ def baue_stadt_register(welt):
                         if any(strasse.position in nachbar_kanten(hex_position) for strasse in spieler_am_zug.strassen):
                             stadt = Stadt(hex_position, spieler_am_zug)
                             if stadt.position in (alle_staedte.position for alle_staedte in spieler_am_zug.gebaeude):
-                                print("Es gibt bereits ein Gebäude an dieser Ecke.")
+                                welt.dialog.msgbox("Es gibt bereits ein Gebäude an dieser Ecke.")
                             else:
                                 spieler_am_zug.gebaeude.append(stadt)
                                 spieler_am_zug.remove_ressource(Kosten.stadt)
                                 set_darf_bauen_stadt(False)
                         else:
-                            print("Es gibt keine Straße, die zu dieser Ecke führt. Du kannst hier keine Stadt bauen.")
+                            welt.dialog.msgbox("Es gibt keine Straße, die zu dieser Ecke führt. Du kannst hier keine Stadt bauen.")
                             set_darf_bauen_stadt(False)
                     else:
                         set_darf_bauen_stadt(False)
-                        print("Nicht genügend Ressourcen, um eine Stadt zu bauen.")
+                        welt.dialog.msgbox("Nicht genügend Ressourcen, um eine Stadt zu bauen.")
                         
 
 def baue_strasse_register(welt):
@@ -124,14 +124,14 @@ def baue_strasse_register(welt):
                         if any(gebaeude.position in nachbar_ecken(hex_position) for gebaeude in spieler_am_zug.gebaeude):
                             strasse = Strasse(hex_position, spieler_am_zug)
                             if strasse.position in (alle_strassen.position for alle_strassen in spieler_am_zug.strassen):
-                                print("Es gibt bereits eine Straße an dieser Kante.")
+                                welt.dialog.msgbox("Es gibt bereits eine Straße an dieser Kante.")
                             else:
                                 spieler_am_zug.strassen.append(strasse)
                                 spieler_am_zug.remove_ressource(Kosten.strasse)
                                 set_darf_bauen_strasse(False)
                         else:
-                            print("Es gibt keine Siedlung oder Stadt, die zu dieser Kante führt. Du kannst hier keine Straße bauen.")
+                            welt.dialog.msgbox("Es gibt keine Siedlung oder Stadt, die zu dieser Kante führt. Du kannst hier keine Straße bauen.")
                             set_darf_bauen_strasse(False)
                     else:
                         set_darf_bauen_strasse(False)
-                        print("Nicht genügend Ressourcen, um eine Straße zu bauen.")
+                        welt.dialog.msgbox("Nicht genügend Ressourcen, um eine Straße zu bauen.")
